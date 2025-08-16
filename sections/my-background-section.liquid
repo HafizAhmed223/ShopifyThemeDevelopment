@@ -1,0 +1,85 @@
+{{ 'my-background-section.css' | asset_url | stylesheet_tag }}
+
+<div class="parent-section">
+
+  <!-- Child 1 -->
+  <div class="child-1" style="background-image: url({{ section.settings.child1_bg | image_url }});">
+    <div class="child-1-text">
+      <h1>{{ section.settings.child1_heading }}</h1>
+      <p>{{ section.settings.child1_text }}</p>
+    </div>
+  </div>
+
+  <!-- Child 2 -->
+  <div class="child-2">
+    <!-- Left side -->
+    <div class="child-2-left">
+      <h2>{{ section.settings.child2_heading }}</h2>
+      <p>{{ section.settings.child2_text }}</p>
+      {% if section.settings.child2_button_text != blank and section.settings.child2_button_link != blank %}
+        <a href="{{ section.settings.child2_button_link }}" class="custom-btn">{{ section.settings.child2_button_text }}</a>
+      {% endif %}
+    </div>
+
+    <!-- Right side -->
+    <div class="child-2-right" style="background-image: url({{ section.settings.child2_bg | image_url }});">
+      {% if section.settings.child2_button_text != blank and section.settings.child2_button_link != blank %}
+        <a href="{{ section.settings.child2_button_link }}" class="custom-btn mobile-btn">{{ section.settings.child2_button_text }}</a>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Parent Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "child1_bg",
+      "label": "Child 1 Background Image"
+    },
+    {
+      "type": "text",
+      "id": "child1_heading",
+      "label": "Child 1 Heading (Mobile Only)"
+    },
+    {
+      "type": "textarea",
+      "id": "child1_text",
+      "label": "Child 1 Text (Mobile Only)"
+    },
+    {
+      "type": "text",
+      "id": "child2_heading",
+      "label": "Child 2 Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "child2_text",
+      "label": "Child 2 Text"
+    },
+    {
+      "type": "text",
+      "id": "child2_button_text",
+      "label": "Child 2 Button Text"
+    },
+    {
+      "type": "url",
+      "id": "child2_button_link",
+      "label": "Child 2 Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "child2_bg",
+      "label": "Child 2 Right Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Parent Section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{% if section.settings.enabletext %}
+    <div>{{ section.settings.textid }}</div>
+{% endif %}
+
+{% schema %}
+    {
+        "name": "Section name",
+        "settings": [
+            {
+                "type": "text",
+                "id": "textid",
+                "label": "Enter Text",
+                "default": "Ahmed is here"
+            },
+            {
+                "type": "checkbox",
+                "id": "enabletext",
+                "label": "Enable your text",
+                "default": true
+            }
+        ]
+    }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+  
+{% endjavascript %}
